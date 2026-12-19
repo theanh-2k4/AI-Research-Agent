@@ -1,0 +1,144 @@
+============================================================
+AI RESEARCH & REPORT AGENT
+============================================================
+
+Enter your research topic: What are the latest AI developments in Vietnam in 2026? 
+
+Agent is working...
+
+
+[Agent] Searching the web...
+[Agent] Found 5 results.
+[Agent] Analyzing search results...
+
+============================================================
+RESEARCH ANSWER
+============================================================
+**Answer – The most recent AI developments in Vietnam (2026)**  
+
+Below is a synthesis of the publicly‑available information from the five web‑search results.  Each bullet is linked to the source(s) that mention it.  Where the sources are silent, the gap is noted explicitly.
+
+---
+
+## 1.  National AI Strategy & Policy Landscape  
+
+| Development | Details | Source |
+|-------------|---------|--------|
+| **AI Law (No. 134/2025/QH15) & Decree 142/2026** – establishes a risk‑based regulatory sandbox for generative/agentic AI and obliges public‑sector bodies to adopt “sovereign” AI solutions. | Provides the legal backbone for the many public‑sector pilots described below. | [4] |
+| **Vietnam International Digital Week 2026 (VIDW 2026)** – highlighted three priority actions: (i) accelerate sovereign computing infrastructure, (ii) open data for AI, (iii) nurture indigenous Vietnamese LLMs. | Sets the agenda for the compute‑and‑model targets discussed later. | [4] |
+| **AI Competitiveness Ranking** – Vietnam entered IMD’s Global Competitiveness & AI ranking for the first time, placed **37 / 70** economies. | Signals international recognition of the country’s AI momentum. | [5] |
+| **Strategic target for 2030** – develop **8 Vietnamese‑language large models** and reach **560 exaflops** of AI compute (≈ 500 MW). | Gives a quantitative horizon for the ecosystem. | [2] |
+
+*Missing/insufficient*: The exact content of the sandbox rules, funding mechanisms for the sovereign‑compute push, and timelines for the 2030 targets are not detailed in the sources.
+
+---
+
+## 2.  AI Compute & Data‑Center Infrastructure  
+
+| Asset | Status (2026) | Implications |
+|------|---------------|--------------|
+| **Commercial data‑center capacity** – 42 centres, total design power **≈ 372 MW**. Coverage: 4G 99.8 %, 5G 91.9 % of population. | Provides the backbone for cloud‑AI services and large‑model training. | [3] |
+| **GPU clusters** – FPT AI Factory upgraded to **NVIDIA HGX B300** (H100/H200 → B300) in March 2026. Platform now serves **> 34 000 AI developers** and **> 2 000 enterprises** (Vietnam & Japan). | Enables high‑throughput inference and training for Agentic AI and LLMs. | [3] |
+| **FPT Smart Cloud AI Agents** – launched Nov 2024; by early 2026 **> 1 500 agents** deployed, automating **≈ 46 %** of customer‑service work. | Demonstrates rapid commercialisation of “digital employee” tech on domestic compute. | [2] |
+
+*Missing/insufficient*: Exact compute performance (TFLOPs) of the B300 cluster, and the share of public vs. private investment in the data‑center expansion.
+
+---
+
+## 3.  Indigenous Large Language Models (LLMs)  
+
+| Model (owner) | Size / Architecture | Notable Features / Use‑cases | Source |
+|---------------|--------------------|------------------------------|--------|
+| **VAI‑LLM** (Viettel) | **120 B** parameters | Built on Nemotron base; intended for enterprise & public‑sector dialogue. | [2] |
+| **KiLM** (Zalo) | **13 B** (Nemotron base) | Optimised for Vietnamese conversational AI. | [2] |
+| **FPT 70 B** (FPT) | **70 B** (from‑scratch) | Powers FPT AI Agents and internal developer tools. | [2] |
+| **VNPT AI.IO** (VNPT) | – | Cloud‑native LLM services for telecom & finance. | [2] |
+| **VNPT Legal** | **32 B** | Legal‑domain specialised model. | [2] |
+| **ViGPT** (MISA) | – (Qwen base) | Integrated in MISA‑AMIS OneAI platform for public‑service automation. | [2] |
+| **PhoGPT** (VinBigdata) | – | Vietnamese‑language model for healthcare & imaging analytics. | [2] |
+| **VinAI‑Qualcomm VMLU** (VinAI + Qualcomm) | – | Edge‑optimised LLM for mobile devices. | [2] |
+| **Other emerging models** – CMC‑MISA‑AI, JAIST‑collaboration, etc. | – | Part of the “Âu Lạc alliance” (5 groups) driving model diversity. | [2] |
+
+*Missing/insufficient*: Benchmarks (e.g., BLEU, MMLU) for these models, training data provenance, and commercial licensing terms.
+
+---
+
+## 4.  Enterprise Adoption & AI‑Enabled Business Processes  
+
+| Metric | Interpretation |
+|--------|----------------|
+| **245 000 enterprises** (≈ 26 % of all Vietnamese firms) report using AI; **8 %** have integrated AI into core processes. | AI is moving from “pilot” to “operational” for a modest but growing slice of the economy. | [3] |
+| **Agentic AI awareness** – 38 % of firms know the term, 19 % are piloting, 8 % have production agents. | Shows early‑stage diffusion of autonomous AI agents. | [3] |
+| **MISA AMIS OneAI** – deployed in > 4 200 public‑service units, > 103 000 employees; AI Reception Robots in > 110 centres handling ~120 k citizen interactions; manual‑task reduction **40‑50 %**. | Large‑scale public‑sector automation. | [1] |
+| **Smartlog (logistics)** – AI routing & fleet coordination across > 10 000 delivery points; cost reduction **5‑10 %**, coordination time cut **80‑90 %**, productivity up **≈ 20 %**. | Demonstrates AI impact on supply‑chain efficiency. | [1] |
+| **EduMate (Viettel Solutions)** – AI tutor for K‑12; 48 250 tutoring sessions for 700+ students; engagement ↑ 28 %, assessment scores ↑ 18.5 %, teacher prep time ↓ 42 %. | AI‑driven personalization in education. | [1] |
+
+*Missing/insufficient*: Financial value of AI‑driven cost savings, sector‑wise breakdown beyond the three examples, and longitudinal data on ROI.
+
+---
+
+## 5.  Public‑Sector Pilots & Citizen‑Facing Services  
+
+| Initiative | Function | Reported Impact |
+|------------|----------|-----------------|
+| **Hue TRIPO** (Hue City) – AI trip planner integrating generative AI with cultural databases; offers multilingual audio tours, dynamic budgeting, e‑ticketing. | Improves tourism experience and municipal data utilisation. | [4] |
+| **MISA Agentwork AI employee platform** – internal digital‑assistant for civil servants (part of the MISA AMIS OneAI suite). | Reduces manual workload, speeds up citizen service. | [1] |
+| **AI Reception Robots** – deployed in > 110 public administrative centres. | Handles ~120 k citizen interactions; cuts queue times. | [1] |
+| **Regulatory sandboxes** – operational under Decree 142/2026, allowing controlled testing of high‑risk generative AI. | Enables safe innovation while complying with AI Law. | [4] |
+
+*Missing/insufficient*: User satisfaction surveys, scalability plans, and integration with national ID or e‑government platforms.
+
+---
+
+## 6.  Startup & Innovation Ecosystem  
+
+| Startup / Initiative | Core Technology | Market / Recognition |
+|----------------------|----------------|----------------------|
+| **Doctranslate.io** | Specialized LLMs + neural‑machine translation; on‑device edge inference; layout‑preserving document translation. | Won “Golden Star Startup Award 2026”; > 80 % revenue from international enterprise clients. | [4] |
+| **FleziPT / Flezi Foundry** (FPT Software) | “AI‑first” development framework; tools for AI‑agent integration into software dev & IT ops. | FleziPT launched Aug 2025; Flezi Foundry added May 2026; aims for 50 000 AI specialists by 2030. | [2] |
+| **Other emerging AI‑focused SMEs** – not named in the sources but implied by the 245 k AI‑using firms statistic. | – | – | [3] |
+
+*Missing/insufficient*: Funding amounts, exit activity, and the breadth of sectors (e.g., fintech, health‑tech) represented by startups.
+
+---
+
+## 7.  International Collaboration & Talent Development  
+
+| Collaboration | Focus |
+|---------------|-------|
+| **China MIIT & South Korea** – joint work on LLMs and Agentic AI (mentioned at VIDW 2026). | Knowledge transfer, co‑development of sovereign models. |
+| **UNESCO** – technical cooperation on AI governance and capacity‑building. | Aligns Vietnam’s AI policy with global standards. |
+| **FPT AI Factory** – serves **2 000+ enterprises in Vietnam & Japan**, indicating cross‑border AI service provision. | Export of Vietnamese AI expertise. | [3] |
+| **Human‑capital goal** – 12 000 engineers trained in AI (FPT), target **50 000 AI specialists** by 2030. | Addresses talent shortage. | [2] |
+
+*Missing/insufficient*: Specific joint‑research projects, co‑authored papers, or joint‑venture structures.
+
+---
+
+## 8.  Summary of the 2026 Landscape  
+
+1. **Scale‑up of compute & data centres** (≈ 372 MW, upgraded GPU clusters) is enabling large‑model training and inference domestically.  
+2. **A growing portfolio of Vietnamese‑language LLMs** (120 B‑scale VAI‑LLM, 70 B FPT model, etc.) is moving the country toward “sovereign AI”.  
+3. **Public‑sector automation** is already at scale (MISA AMIS OneAI, AI reception robots, Hue TRIPO), delivering 40‑50 % manual‑task reductions.  
+4. **Enterprise adoption** is expanding rapidly: a quarter of firms use AI, but only a small fraction (8 %) have embedded it in core processes.  
+5. **Education and logistics** are early adopters of AI tutoring and routing optimisation, showing measurable gains in engagement, scores, and cost savings.  
+6. **Policy framework** (AI Law 2025, Decree 2026, regulatory sandboxes) is
+
+============================================================
+REFERENCES
+============================================================
+
+[1] ASOCIO 2026: Marking Vietnam's AI Application Capabilities
+https://www.vietnam.vn/en/asocio-2026-dau-an-nang-luc-ung-dung-ai-cua-viet-nam
+
+[2] Vietnamese AI in 2026: the full map | Scale in Peace
+https://scaleinpeace.com/en/vietnam-ai-2026-map
+
+[3] Từ tiêu dùng sang làm chủ công nghệ lõi về trí tuệ nhân tạo - Cổng Thông tin điện tử Bộ Khoa học và Công nghệ
+https://mst.gov.vn/toan-canh-linh-vuc-tri-tue-nhan-tao-viet-nam-2026-tu-tieu-dung-sang-lam-chu-cong-nghe-loi-197261207105957841.htm
+
+[4] Vietnam AI & LLM Daily Briefing (Oct 31, 2026): Sovereign AI, Startups, & EdTech - DEV Community
+https://dev.to/vuhung16au/vietnam-ai-llm-daily-briefing-oct-31-2026-sovereign-ai-startups-edtech-2cen
+
+[5] Zalo AI-topmøde 2026: Vi bringer agent-AI fra forskning til praktiske anvendelser.
+https://www.vietnam.vn/da/zalo-ai-summit-2026-dua-ai-tac-nhan-tu-nghien-cuu-den-ung-dung-thuc-tien

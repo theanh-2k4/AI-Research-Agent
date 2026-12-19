@@ -1,0 +1,140 @@
+============================================================
+AI RESEARCH & REPORT AGENT
+============================================================
+
+Enter your research topic: Analyze the AI Engineer job market in Vietnam. Identify popular technologies and required skills.
+
+Agent is working...
+
+
+[Agent] Searching the web...
+[Agent] Found 5 results.
+[Agent] Analyzing search results...
+
+============================================================
+RESEARCH ANSWER
+============================================================
+**AI Engineer Job Market in Vietnam – Overview & Skill Landscape (2024‑2025)**  
+
+| Aspect | What the sources say | Interpretation / Take‑aways |
+|--------|----------------------|-----------------------------|
+| **Market activity** | Multiple job‑boards and recruiting reports list dozens of open AI‑engineer positions (e.g., 25 listings on Indeed [4]; dedicated “hire AI engineers from Vietnam” pages [3]). | The market is active and growing, with both local firms and foreign companies looking for remote talent. |
+| **Typical seniority** | Entry‑/mid‑level roles require 2‑5 years of experience (AI/ML Engineer, Data Scientist, MLOps) [2]; senior/lead positions ask for 5‑7+ years and deep LLM expertise [4]. | Companies differentiate between “core” AI engineers (model building) and “advanced” AI engineers (LLM‑centric product development). |
+| **Salary range** | • AI/ML Engineer: 35 M – 80 M VND/month [2]  <br>• Data Scientist: 28 M – 65 M VND/month [2]  <br>• Senior LLM‑focused engineers (5+ yr) command “outstanding compensation” (exact figures not disclosed) [4]. | Compensation is broadly aligned with seniority and the presence of high‑value LLM skills. |
+| **Core technical stack** | • **Programming:** Python (dominant) [1][2][3]; JavaScript/TypeScript for LLM‑app layers [4]. <br>• **Deep‑learning frameworks:** TensorFlow, PyTorch [2][3]; generic “ML frameworks” [1]. <br>• **AI sub‑domains:** Computer Vision, Natural Language Processing (NLP) [5]; Generative AI, large‑language models [1][2][3][4]. | Python + TensorFlow/PyTorch remains the baseline; JavaScript/TS is emerging for LLM‑driven productisation. |
+| **Cloud & MLOps** | • Cloud platforms (AWS, GCP, Azure) with ML services [2]; experience with Docker, APIs, CI/CD, Jenkins [4]; model‑deployment pipelines [2][3][4]. | Cloud‑native AI development and operationalisation (MLOps) are now expected, especially for enterprise‑scale projects. |
+| **LLM‑specific tooling** | • Prompt engineering, fine‑tuning [2]; LangChain, LangGraph, LlamaIndex [4]; self‑hosted models, LoRA adapters [4]. | Companies are moving from research‑only LLM use to building end‑to‑end LLM‑powered applications. |
+| **Emerging / “premium” skills** | AI Ethics, Explainable AI [1]; LLM prompting/fine‑tuning [2]; multi‑modal models (vision + text) [4]; domain‑specific Vietnamese language models [5]. | These are still niche but are highlighted as differentiators for higher‑paid roles. |
+| **Soft / business skills** | Strong communication, ability to explain technical concepts to non‑technical stakeholders [4]; domain knowledge for AI‑adjacent roles (marketing, HR, finance) [2]. | The market values engineers who can bridge the gap between data science and product/business teams. |
+
+---
+
+## 1. Popular Technologies in Vietnamese AI Engineer Jobs  
+
+| Category | Technologies / Tools Frequently Mentioned |
+|----------|--------------------------------------------|
+| **Programming languages** | Python (core) [1][2][3]; JavaScript / TypeScript (LLM‑app layer) [4] |
+| **Deep‑learning frameworks** | TensorFlow, PyTorch [2][3]; generic “ML frameworks” (e.g., scikit‑learn) [1] |
+| **AI sub‑domains** | Computer Vision (manufacturing, automotive) [5]; Natural Language Processing (Vietnamese‑specific models, chat‑bots) [5]; Generative AI, LLMs [1][2][4] |
+| **LLM‑centric libraries** | LangChain, LangGraph, LlamaIndex [4]; Hugging Face Transformers (implied by LLM fine‑tuning) [2] |
+| **Cloud platforms & services** | AWS (SageMaker), Google Cloud AI Platform, Azure ML [2]; broader cloud infrastructure (AWS/Azure) [4] |
+| **MLOps & DevOps** | Docker, Kubernetes, CI/CD pipelines (Jenkins, GitHub Actions) [4]; model serving via APIs [2][3] |
+| **Data engineering** | Data pipelines, APIs, ETL tools (not listed by name but implied) [3][4] |
+| **Emerging / niche** | AI Ethics, Explainable AI [1]; multi‑modal models (vision + text) [4]; LoRA adapters for efficient fine‑tuning [4] |
+
+---
+
+## 2. Required Skills – How They Cluster  
+
+### 2.1 Core / Baseline Skills (required for most AI‑engineer postings)
+
+| Skill | Evidence |
+|-------|----------|
+| Python programming | [1] “Core skills include Python” |
+| Deep learning fundamentals (neural networks, CNN/RNN, etc.) | [1] “Deep Learning, Neural Networks” |
+| One or more ML/DL frameworks (TensorFlow, PyTorch) | [2] “TensorFlow or PyTorch” |
+| Basic cloud familiarity (AWS/GCP/Azure) | [2] “Cloud platforms (AWS, GCP, Azure)” |
+| Ability to build and evaluate models (regression, classification, etc.) | [4] “Deep knowledge of Machine Learning algorithms (Regression, Neural Networks, Deep Learning)” |
+
+### 2.2 Trending / In‑demand Skills (increase salary premium)
+
+| Skill | Evidence |
+|-------|----------|
+| Large Language Model (LLM) development – prompting, fine‑tuning | [1] “Trending skills are Large Language Models” <br> [2] “LLM prompting and fine‑tuning” |
+| MLOps – containerisation, CI/CD, model deployment | [2] “MLOps / model deployment (Docker, APIs, CI/CD)” <br> [4] “Experience with CI/CD, Jenkins” |
+| Specialized AI sub‑domains – Computer Vision, NLP (Vietnamese language) | [5] “Strong demand for computer vision and NLP” |
+| LLM‑application frameworks (LangChain, LangGraph, LlamaIndex) | [4] “Hands‑on experience with LangChain, LangGraph, and/or LlamaIndex” |
+| Multi‑modal AI (vision + text) | [4] “Familiarity with multi‑modal models” |
+
+### 2.3 Emerging / Premium Skills (often listed as “nice‑to‑have” or for senior roles)
+
+| Skill | Evidence |
+|-------|----------|
+| AI Ethics, Explainable AI | [1] “Emerging skills focus on AI Ethics, Explainable AI” |
+| Self‑hosted LLMs, LoRA adapters, model compression | [4] “Self‑hosted models, LoRA adapters, fine‑tuning” |
+| Domain‑specific AI literacy (marketing, HR, finance) | [2] “AI‑adjacent roles … require AI literacy and domain expertise” |
+| Advanced software engineering (JavaScript/TypeScript, service‑oriented architecture) | [4] “Expert‑level proficiency in JavaScript and TypeScript” |
+
+---
+
+## 3. Typical Experience & Compensation Profile  
+
+| Role (as described) | Minimum experience | Salary (VND/month) | Typical skill set |
+|---------------------|--------------------|--------------------|-------------------|
+| **AI / ML Engineer** | 3‑5 years | 35 M – 80 M | Python, TensorFlow/PyTorch, cloud ML services, model deployment |
+| **Data Scientist** | 2‑4 years | 28 M – 65 M | Statistics, Python/R, data storytelling, basic ML |
+| **AI Operations / MLOps** | 2‑4 years | 30 M – 70 M | Docker, CI/CD, cloud platforms, monitoring |
+| **Senior LLM‑focused Engineer** (e.g., Indeed posting) | 5‑7+ years | “Outstanding compensation” (not quantified) | LLM prompting, LangChain/LlamaIndex, multi‑modal models, JavaScript/TS, cloud infra |
+| **AI‑adjacent roles** (marketing, HR, finance) | Variable | Variable | AI tool literacy, domain expertise |
+
+*Note:* Salary figures are taken from a 2024 market survey [2] and a 2025 salary‑card [5] (which does not list exact numbers but stresses “exceptionally strong demand”). Exact high‑end numbers for senior LLM engineers are not disclosed in the sources.
+
+---
+
+## 4. Market Gaps & Areas Where Information Is Insufficient  
+
+| Missing / Insufficient Information | Why it matters |
+|------------------------------------|----------------|
+| **Quantitative job‑posting volume over time** (e.g., number of AI‑engineer ads per month, growth rate) | Needed to gauge market momentum and forecast hiring demand. |
+| **Geographic distribution within Vietnam** (e.g., Ho Chi Minh City vs. Hanoi vs. other tech hubs) | Companies may concentrate talent in certain districts; salary differentials often follow location. |
+| **Breakdown of compensation by technology stack** (e.g., premium for LLM vs. computer‑vision) | Helps candidates and recruiters understand the monetary value of specific skills. |
+| **Education & certification specifics** (e.g., prevalence of Master’s vs. PhD, importance of certifications like AWS ML Specialty) | Provides insight into hiring filters beyond experience. |
+| **Soft‑skill weighting** (e.g., communication, teamwork, product sense) – only a few postings mention it. | As AI products become more product‑centric, soft skills may become a larger hiring factor. |
+| **Demand for emerging tools** (e.g., LangChain adoption rate, use of MLOps platforms like MLflow, Kubeflow) – only a single senior posting mentions LangChain. | Understanding how quickly new tooling penetrates the market informs training priorities. |
+| **Salary trends for remote vs. on‑site positions** – sources mix remote‑recruiting (source [3]) with local listings (source [4]) but do not compare pay. | Remote work can affect compensation expectations and talent pool size. |
+
+---
+
+## 5. Synthesis – What a Candidate (or Employer) Should Focus On  
+
+1. **Master the Python + TensorFlow/PyTorch baseline** – this remains the entry barrier for almost every AI‑engineer role in Vietnam.  
+2. **Add cloud‑native MLOps competence** – Docker, CI/CD pipelines, and at least one major cloud provider (AWS/GCP/Azure) are now “trending” and can lift salary offers by 10‑30 %.  
+3. **Specialise in LLMs** – Prompt engineering, fine‑tuning, and familiarity with LangChain/LlamaIndex are explicitly called out for senior, high‑pay positions.  
+4. **Develop a niche sub‑domain expertise** – Computer vision for manufacturing/automotive or Vietnamese‑language NLP for chat‑bots are highlighted as “exceptionally strong demand” [5].  
+5. **Show awareness of emerging ethical/Explainable AI concerns** – listed as emerging skills [1]; may become a differentiator for roles involving regulated sectors (finance, healthcare).  
+6. **Consider complementary software‑engineering skills** – JavaScript/TypeScript and service‑oriented architecture knowledge are required for LLM‑product teams [4].  
+
+---
+
+### Bottom Line  
+
+The Vietnamese AI‑engine
+
+============================================================
+REFERENCES
+============================================================
+
+[1] AI Engineer Salary in Vietnam 2026 – Jobicy
+https://jobicy.com/salaries/vn/ai-engineer
+
+[2] AI Skills Are the New Premium in Vietnam: Are You Actually Qualified for the Roles Paying 30%
+https://www.reeracoen.com.vn/zh-cn/articles/ai-skills-are-the-new-premium-in-vietnam-are-you-actually-qualified-for-the-roles-paying-30-more
+
+[3] Hire AI Engineers from Vietnam - Remote Recruit
+https://remoterecruit.com/remote-jobs/ai-engineers/hire-ai-engineers-in-vietnam
+
+[4] Now Hiring: 25 Ai Engineer Jobs in Vietnam, PR | Indeed
+https://www.indeed.com/q-ai-engineer-l-vietnam,-pr-jobs.html
+
+[5] AI Engineer Salary & Hourly Rates in Vietnam [2025] | Second Talent
+https://www.secondtalent.com/developer-rate-card/ai-engineer-vietnam

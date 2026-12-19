@@ -1,5 +1,4 @@
 
-
 import unittest
 from unittest.mock import patch
 
@@ -8,45 +7,64 @@ from src.agents.graph import run_agent
 
 class TestAgentGraph(unittest.TestCase):
 
-    @patch("src.agents.graph.generate_response")
-    @patch("src.agents.graph.search_web")
-    def test_agent_returns_answer(
+    @patch("src.agents.graph.synthesis_node")
+    @patch("src.agents.graph.research_node")
+    @patch("src.agents.graph.planning_node")
+    def test_research_workflow(
         self,
-        mock_search,
-        mock_llm
+        mock_planner,
+        mock_research,
+        mock_synthesis
     ):
 
-        mock_search.return_value = [
-            {
-                "title": "AI Trends in Vietnam",
-                "url": "https://example.com/ai",
-                "content": "AI is growing in Vietnam.",
-                "score": 0.95
+        mock_planner.return_value = {
+            "research_tasks": [
+                "AI job demand",
+                "AI technologies",
+                "AI salary trends"
+            ]
+        }
+
+        def fake_research(state):
+            return {
+                "research_results": [
+                    {
+                        "task": state["task"],
+                        "title": "Example source",
+                        "url": "https://example.com",
+                        "content": "Example research content",
+                        "score": 0.9
+                    }
+                ]
             }
-        ]
 
-        mock_llm.return_value = (
-            "AI is growing in Vietnam [1]."
-        )
+        mock_research.side_effect = fake_research
 
-        result = run_agent(
-            "AI market in Vietnam"
-        )
+        mock_synthesis.return_value = {
+            "answer": "This is a research report."
+        }
+
+        result = run_agent("Analyze AI market in Vietnam")
 
         self.assertEqual(
-            result["answer"],
-            "AI is growing in Vietnam [1]."
+            len(result["research_tasks"]),
+            3
         )
 
         self.assertEqual(
             len(result["sources"]),
-            1
+            3
         )
 
-        mock_search.assert_called_once()
-        mock_llm.assert_called_once()
+        self.assertEqual(
+            result["answer"],
+            "This is a research report."
+        )
 
-    def test_agent_rejects_empty_query(self):
+        mock_planner.assert_called_once()
+        mock_synthesis.assert_called_once()
+
+    def test_empty_query(self):
 
         with self.assertRaises(ValueError):
             run_agent("")
@@ -54,6 +72,7 @@ class TestAgentGraph(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
 
 # Mocking the LLM response allows us to test the agent's behavior without relying on 

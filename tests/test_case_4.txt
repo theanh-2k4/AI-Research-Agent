@@ -1,0 +1,244 @@
+============================================================
+AI RESEARCH & REPORT AGENT
+============================================================
+
+Enter your research topic: Analyze the AI Engineer job market in Vietnam in 2026. Identify hiring demand, required technical skills, salary trends, and opportunities for fresh graduates.
+
+Agent is working...
+
+
+[Planner] Creating research plan...
+[Planner] Created 4 research tasks.
+  1. What is the projected hiring demand for AI Engineer positions in Vietnam in 2026, including the number of openings and growth rate compared to previous years?
+  2. Which technical skills and programming languages are most frequently listed in AI Engineer job postings in Vietnam for 2026, and how do they vary by industry sector?
+  3. What are the salary ranges, compensation trends, and benefits for AI Engineers in Vietnam in 2026, broken down by experience level and region?
+  4. What entry-level opportunities, recruitment channels, and hiring programs are available for fresh graduates seeking AI Engineer roles in Vietnam in 2026?
+
+[Research] Working on: What is the projected hiring demand for AI Engineer positions in Vietnam in 2026, including the number of openings and growth rate compared to previous years?
+
+[Research] Working on: Which technical skills and programming languages are most frequently listed in AI Engineer job postings in Vietnam for 2026, and how do they vary by industry sector?
+
+[Research] Working on: What are the salary ranges, compensation trends, and benefits for AI Engineers in Vietnam in 2026, broken down by experience level and region?
+
+[Research] Working on: What entry-level opportunities, recruitment channels, and hiring programs are available for fresh graduates seeking AI Engineer roles in Vietnam in 2026?
+[Research] Found 3 results.
+[Research] Found 3 results.
+[Research] Found 3 results.
+[Research] Found 3 results.
+
+[Synthesis] Analyzing all research results...
+
+============================================================
+RESEARCH PLAN
+============================================================
+1. What is the projected hiring demand for AI Engineer positions in Vietnam in 2026, including the number of openings and growth rate compared to previous years?
+2. Which technical skills and programming languages are most frequently listed in AI Engineer job postings in Vietnam for 2026, and how do they vary by industry sector?
+3. What are the salary ranges, compensation trends, and benefits for AI Engineers in Vietnam in 2026, broken down by experience level and region?
+4. What entry-level opportunities, recruitment channels, and hiring programs are available for fresh graduates seeking AI Engineer roles in Vietnam in 2026?
+
+============================================================
+RESEARCH ANSWER
+============================================================
+**AI Engineer Job Market in Vietnam – 2026**  
+*Research Report (Compiled from the supplied web‑search sources)*  
+
+---
+
+## 1. Executive Summary  
+
+- **Hiring demand** is accelerating sharply. Over half of surveyed employers plan to increase head‑count in Q4 2026, and AI‑related hiring has grown roughly 60 % year‑on‑year, with overall demand for AI talent now **2.5 × the 2023 level**【3】.  
+- **Technical skill sets** are converging around a core Python‑centric stack (Python, NumPy, Pandas, Scikit‑learn, TensorFlow, PyTorch) plus emerging LLM‑focused tools (LangChain, LlamaIndex, RAG pipelines). Senior‑level roles require production‑grade expertise (Kubernetes, Airflow, cloud platforms).  
+- **Salary trends** show a 15‑25 % increase across AI roles in 2026. Senior AI/ML engineers earn **≈ US $4,500 / mo** (≈ ₫180 M / mo) while junior engineers start at **₫30‑60 M / mo**. Compensation is highest in Ho Chi Minh City and Hanoi.  
+- **Opportunities for fresh graduates** are expanding: entry‑level hiring is rising, bootcamps and university‑industry pipelines are emphasized, and several recruitment channels (VietDevHire, GitHub, local AI communities, job portals) are actively sourcing junior talent.  
+
+Overall, Vietnam’s AI engineer market is in a rapid growth phase, driven by strong corporate AI adoption, a large (≈ 18 k) existing talent pool, and government support for AI as a strategic sector. However, data gaps remain around precise vacancy counts, regional salary differentials beyond the two main cities, and the full range of non‑salary benefits offered.
+
+---
+
+## 2. Hiring Demand  
+
+| Indicator | Evidence |
+|-----------|----------|
+| **Overall hiring outlook** – 52 % of employers plan to increase staff in Q4 2026; net employment outlook (NEO) 36 % (up 8 pts QoQ) – above regional averages【1】. |
+| **AI‑specific demand** – AI/ML hiring grew ~60 % YoY in 2025, and demand for AI talent in 2026 is **2.5 ×** the 2023 level【3】. |
+| **Sector focus** – Information sector leads demand; early‑career hiring for engineering, AI, IT and data roles is highlighted【1】. |
+| **Talent pool size** – Vietnam hosts **> 18,400** AI engineers with production experience (largest in SE Asia)【3】. |
+| **Skill‑shortage perception** – 55 % of local tech employers cite a severe shortage of highly skilled AI candidates【3】. |
+| **Specialised roles** – “Starving” market for prompt engineers, MLOps specialists, big‑data analysts; premium pay for MLOps (+30 % over baseline)【2】. |
+
+### 2.1 Growth Rate vs. Previous Years  
+
+- The 60 % YoY increase in ML‑engineer demand (2025→2026) and the 2.5‑fold rise in overall AI talent demand compared with 2023 indicate **accelerated growth** (source 2, 3).  
+- No source provides a concrete **number of open AI Engineer positions** for 2026; only relative growth percentages and survey‑based intent to hire are available.  
+
+### 2.2 Comparison of Sources  
+
+| Source | Emphasis | Consistency |
+|--------|----------|-------------|
+| **[1]** (Economic Times) | Macro‑level hiring intent, early‑career focus, sector breakdown. | Aligns with overall growth trend reported in other sources. |
+| **[2]** (ClavePrep) | Highlights AI adoption scale, specific growth percentages for ML engineers, and niche role shortages. | Reinforces the 60 % YoY growth figure. |
+| **[3]** (InCorp Vietnam) | Provides absolute talent‑pool size and year‑over‑year demand multiplier (2.5×). | Complements the percentage growth with a quantitative baseline. |
+
+All three sources agree that **demand is expanding rapidly**, though they differ in the metrics used (percent change vs. multiplier vs. survey intent).
+
+### 2.3 Missing / Conflicting Information  
+
+- **Exact vacancy count** for AI Engineer roles in 2026 is not disclosed.  
+- **Regional breakdown** of demand (beyond “information sector”) is absent.  
+- **Long‑term forecasts** (beyond 2026) are not provided.  
+
+---
+
+## 3. Technical Skills & Programming Languages  
+
+### 3.1 Core Stack (Common Across Sources)
+
+| Skill / Tool | Frequency in Job Posts | Source |
+|--------------|------------------------|--------|
+| **Python** (core language) | Dominant, cited in all skill‑focused sources | [4], [5], [6] |
+| **NumPy / Pandas** | Fundamental for data handling | [5], [6] |
+| **Scikit‑learn** | Baseline ML library | [4], [5], [6] |
+| **TensorFlow / PyTorch** | Primary deep‑learning frameworks | [4], [5], [6] |
+| **Keras** | Mentioned as a high‑level DL API | [6] |
+| **MLOps tools** (Docker, FastAPI, Airflow, Kubernetes, cloud (AWS/GCP)) | Required for production‑grade roles | [4], [5] |
+| **LLM‑specific stacks** (LangChain, LlamaIndex, RAG pipelines, AutoGen, CrewAI, vLLM, Pinecone, Weaviate) | Emerging senior‑mid roles (LLM Engineer, RAG Specialist) | [4] |
+| **Evaluation frameworks** (DeepEval, Ragas, Promptfoo) | Niche AI Evaluation Engineer roles | [4] |
+
+### 3.2 Industry‑Specific Variations  
+
+| Industry / Sector | Emphasised Skills (per source) | Interpretation |
+|-------------------|-------------------------------|----------------|
+| **FinTech / Banking** | Strong focus on production‑grade pipelines, cloud security, and real‑time inference (Airflow, Kubernetes) – implied by “high‑growth sectors like FinTech”【9】. | Senior engineers with MLOps expertise are premium. |
+| **Enterprise Software** | Emphasis on integration APIs, model deployment, and full‑stack AI back‑ends (FastAPI, Docker)【4】. | Mid‑senior roles require both ML and software engineering. |
+| **Generative AI / LLM** | Prompt engineering, RAG, LangChain, LlamaIndex, evaluation frameworks【4】. | Newer “prompt engineer” and “LLM engineer” titles appear. |
+| **Computer Vision** | OpenCV, YOLO mentioned in skill pathways【5】. | Typical for firms building visual AI solutions. |
+
+### 3.3 Comparison of Sources  
+
+- **[4] (Reco Manpower)** provides a detailed matrix of role availability and associated stacks, distinguishing senior, mid‑senior, and junior depth.  
+- **[5] (Grokipedia)** and **[6] (EON TECH)** both stress Python and the major DL libraries, confirming the core stack.  
+- **[2]** adds market‑level insight that MLOps engineers command a 30 % premium, highlighting the economic value of those skills.  
+
+All sources converge on **Python + major DL libraries** as the baseline, with **MLOps and LLM‑specific tools** differentiating senior/ specialised roles.
+
+### 3.4 Missing / Conflicting Information  
+
+- No source quantifies **skill frequency** (e.g., “X % of postings require PyTorch”).  
+- **Industry‑level breakdown** is inferred rather than explicitly listed; exact sector‑wise skill demand percentages are absent.  
+- **Soft‑skill requirements** (e.g., communication, teamwork) are not covered.  
+
+---
+
+## 4. Salary Ranges, Compensation Trends & Benefits  
+
+| Experience Level | Monthly Salary (USD) | Monthly Salary (VND) | Source |
+|------------------|----------------------|----------------------|--------|
+| **Junior / Entry‑level** | $600‑$800 (≈ ₫30‑₫40 M) | ₫30‑₫60 M | [9] (Second Talent) |
+| **Mid‑level (3‑5 yr)** | $1,200‑$2,000 (≈ ₫70‑₫120 M) | Approx. ₫70‑₫120 M | Implied from range in [9] and [8] |
+| **Senior (7‑10 yr)** | $4,500 / mo (≈ ₫180 M) | ₫125‑₫180 M / mo | [7] (LinkedIn post) |
+| **Elite Researchers (e.g., VinAI)** | $8,300 / mo (≈ ₫10 bn / yr) | ₫10 bn / yr | [8] (Nucamp) |
+
+### 4.1 Compensation Trends  
+
+- **15‑25 % salary increase** across AI roles in 2026 compared with 2025 (mentioned in both [7] and [8]).  
+- **MLOps premium**: +30 % above baseline AI engineer pay (source [2]).  
+- **Geographic premium**: Highest salaries in **Ho Chi Minh City** and **Hanoi** (source [9]).  
+
+### 4.2 Benefits & Non‑Salary Compensation  
+
+- The supplied sources **do not detail** specific benefits (e.g., health insurance, stock options, relocation assistance).  
+- No explicit data on **regional benefit variations** or **company‑size differences** (start‑up vs. multinational).  
+
+### 4.3 Comparison of Sources  
+
+| Source | Salary Metric | Consistency |
+|--------|---------------|-------------|
+| **[7]** (LinkedIn) | Senior AI/ML engineer $4,500 / mo; 15‑25 % jump overall. | Aligns with the 15‑25 % increase noted in [8]. |
+| **[8]** (Nucamp) | Detailed VND ranges, elite researcher pay, 15‑25 % rise. | Provides local currency context missing in [7]. |
+| **[9]** (Second Talent) | Hourly rates ($25‑$80) and annual salary range (₫360 M‑₫1.5 bn). | Complements monthly figures with hourly and annual perspectives. |
+
+All three sources agree on **significant upward salary pressure** and **regional concentration** in the two major cities.
+
+### 4.4 Missing / Conflicting Information  
+
+- **Exact benefit packages** (e.g., bonuses, equity, training allowances) are not reported.  
+- **Regional salary granularity** beyond Ho Chi Minh City and Hanoi is lacking.  
+- **Industry‑specific salary differentials** (FinTech vs. automotive) are not quantified.  
+
+---
+
+## 5. Entry‑Level Opportunities & Recruitment Channels  
+
+### 5.1 Hiring Programs & Pathways  
+
+| Pathway | Description | Source |
+|--------|-------------|--------|
+| **University‑industry pipelines & bootcamps** (e.g., Nucamp) | Emphasise project‑based learning; entry‑level AI engineers earn ₫42‑₫58 M / mo. | [11] |
+| **Tech Visa / R&D centers** | “Tech Visa” magnet for AI startups and regional R&D hubs; many positions listed on Glassdoor (182 AI/ML Engineer roles). | [11] |
+| **VietDevHire platform** | Vietnam‑first vetted hiring service targeting production‑mind AI engineers; recommends deliverable‑focused job specs. | [10] |
+| **GitHub & public code profiles** | Primary signal for candidate capability; used by recruiters to assess real‑world contributions. | [10] |
+| **AI community meetups & referrals** | Warm introductions via local AI groups are preferred. | [10] |
+| **ArXiv / Papers with Code** | For senior candidates bridging research and product; also useful for identifying high‑potential junior talent with publications. | [10] |
+
+### 5.2 Recruitment Channels  
+
+- **Job portals** (ITviec, Glassdoor) list hundreds of AI Engineer openings (e.g., 182 dedicated AI/ML Engineer positions on Glassdoor alone)【11】.  
+- **Specialised staffing agencies** (VietDevHire, coderpush) provide AI‑focused talent pools and hiring models (direct hire, EOR, freelance, staffing agency)【12】.  
+- **Online communities** (GitHub, Kaggle, Hugging Face) serve as “high‑signal” resumes for both junior and senior candidates【10】.  
+
+### 5.3 Comparison of Sources  
+
+| Source | Emphasis | Consistency |
+|--------|----------|-------------|
+| **[10]** (VietDevHire) | Practical sourcing tactics, platform recommendations, evaluation tips. | Provides actionable recruiter guidance. |
+| **[11]** (Nucamp) | Focus on graduate pathways, bootcamps, and job‑portal statistics. | Reinforces the existence of a sizable entry‑level market. |
+| **[12]** (Coderpush) | Outlines hiring models and role taxonomy (ML, LLM, MLO
+
+============================================================
+REFERENCES
+============================================================
+
+[1] Vietnam's Recruitment Boom: AI and Tech Skills Drive Hiring Demand in Q4 2026, ETHRWorldSEA
+Task: What is the projected hiring demand for AI Engineer positions in Vietnam in 2026, including the number of openings and growth rate compared to previous years?
+https://hrsea.economictimes.indiatimes.com/amp/news/workplace/vietnam-hiring-demand-accelerates-in-q4-as-ai-and-tech-skills-gain-ground/134435498
+
+[2] Vietnam Tech Jobs 2026: Hiring Boom, Salaries, Visas, and Interview Guide
+Task: What is the projected hiring demand for AI Engineer positions in Vietnam in 2026, including the number of openings and growth rate compared to previous years?
+https://claveprep.com/blog/vietnam-tech-jobs-2026-hiring-visa-interview-guide
+
+[3] AI Talent in Vietnam 2026: Global Quality, Lower Cost | InCorp Vietnam
+Task: What is the projected hiring demand for AI Engineer positions in Vietnam in 2026, including the number of openings and growth rate compared to previous years?
+https://vietnam.incorp.asia/ai-talent-in-vietnam
+
+[4] Vietnam AI Engineers for Global Teams: Costs, Stacks, and How to Hire in 2026 - Reco Manpower
+Task: Which technical skills and programming languages are most frequently listed in AI Engineer job postings in Vietnam for 2026, and how do they vary by industry sector?
+https://reco-vn.com/blog-news/hire-ai-engineers
+
+[5] AI engineer in Vietnam — Grokipedia
+Task: Which technical skills and programming languages are most frequently listed in AI Engineer job postings in Vietnam for 2026, and how do they vary by industry sector?
+https://grokipedia.com/page/AI_engineer_in_Vietnam
+
+[6] AI machine learning engineers: pioneering Vietnam's tech future - EON TECH / EONSR
+Task: Which technical skills and programming languages are most frequently listed in AI Engineer job postings in Vietnam for 2026, and how do they vary by industry sector?
+https://eonsr.com/en/ai-machine-learning-engineers-pioneering-vietnams-tech-future
+
+[7] 🚨 Vietnam's AI engineers just repriced — and most hiring managers haven't caught up. | Joan Yeow
+Task: What are the salary ranges, compensation trends, and benefits for AI Engineers in Vietnam in 2026, broken down by experience level and region?
+https://www.linkedin.com/posts/joan-yeow-202aa0193_vietnams-ai-engineers-just-repriced-activity-7488063028240773120-qRZP
+
+[8] Nucamp
+Task: What are the salary ranges, compensation trends, and benefits for AI Engineers in Vietnam in 2026, broken down by experience level and region?
+https://www.nucamp.co/blog/coding-bootcamp-viet-nam-vnm-top-10-best-paid-tech-job-in-viet-nam-in-2025
+
+[9] AI Engineer Salary Vietnam: ₫30M-₫180M+/mo - 2026
+Task: What are the salary ranges, compensation trends, and benefits for AI Engineers in Vietnam in 2026, broken down by experience level and region?
+https://www.secondtalent.com/developer-rate-card/ai-engineer-vietnam
+
+[10] Best platforms to hire AI engineers in Vietnam (2026): GitHub, Hugging Face, Kaggle + a vetted Vietnam-first option | VietDevHire
+Task: What entry-level opportunities, recruitment channels, and hiring programs are available for fresh graduates seeking AI Engineer roles in Vietnam in 2026?https://www.vietdevhire.com/en/blog/2026-02-09-best-platforms-to-hire-ai-engineers-vietnam
+
+[11] Nucamp
+Task: What entry-level opportunities, recruitment channels, and hiring programs are available for fresh graduates seeking AI Engineer roles in Vietnam in 2026?https://www.nucamp.co/blog/coding-bootcamp-viet-nam-vnm-getting-a-job-in-tech-in-viet-nam-in-2025-the-complete-guide
+
+[12] How to Hire AI Engineers in Vietnam: Updated guidance for 2026
+Task: What entry-level opportunities, recruitment channels, and hiring programs are available for fresh graduates seeking AI Engineer roles in Vietnam in 2026?https://coderpush.com/how-to-hire-ai-engineers-in-vietnam-updated-guidance-for-2026

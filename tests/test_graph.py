@@ -41,7 +41,30 @@ class TestAgentGraph(unittest.TestCase):
         mock_research.side_effect = fake_research
 
         mock_synthesis.return_value = {
-            "answer": "This is a research report."
+            "answer": "This is a research report.",
+            "selected_sources": [
+                {
+                    "index": 1,
+                    "task": "AI job demand",
+                    "title": "Example source",
+                    "url": "https://example.com",
+                    "content": "Example research content"
+                },
+                {
+                    "index": 2,
+                    "task": "AI technologies",
+                    "title": "Example source",
+                    "url": "https://example.com",
+                    "content": "Example research content"
+                },
+                {
+                    "index": 3,
+                    "task": "AI salary trends",
+                    "title": "Example source",
+                    "url": "https://example.com",
+                    "content": "Example research content"
+                }
+            ]
         }
 
         result = run_agent("Analyze AI market in Vietnam")

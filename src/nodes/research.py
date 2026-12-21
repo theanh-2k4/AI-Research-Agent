@@ -37,4 +37,5 @@ def research_node(state: dict) -> dict:
 
 # before search_web(original_query) 
 # after search_web(research_task)
-# each node should only handle one research task at a time, and the results should be returned in a structured format.
+# each node should only handle one research task at a time, 
+# and the results should be returned in a structured format.

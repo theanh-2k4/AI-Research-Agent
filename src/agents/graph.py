@@ -1,5 +1,6 @@
 
 
+
 import operator
 
 from typing import TypedDict, Annotated
@@ -21,6 +22,7 @@ class AgentState(TypedDict):
         operator.add
     ]
 
+    selected_sources: list[dict]
     answer: str
 
 
@@ -100,14 +102,16 @@ def run_agent(query: str) -> dict:
         "query": query.strip(),
         "research_tasks": [],
         "research_results": [],
+        "selected_sources": [],
         "answer": ""
     })
 
     return {
         "answer": result["answer"],
         "research_tasks": result["research_tasks"],
-        "sources": result["research_results"]
+        "sources": result["selected_sources"]
     }
+
 
 
 # graph.py module defines a Web Search Agent that performs web searches using the Tavily API 

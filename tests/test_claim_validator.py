@@ -50,14 +50,13 @@ class TestClaimValidator(unittest.TestCase):
         self.assertFalse(result["is_valid"])
         self.assertEqual(result["total_claims"], 2)
 
-    def test_detect_year_without_citation(self):
+    def test_standalone_year_is_not_a_quantitative_metric(self):
         answer = "Vietnam's AI market expanded in 2026."
 
         result = detect_quantitative_claims(answer)
 
-        self.assertFalse(result["is_valid"])
-        self.assertEqual(result["total_claims"], 1)
-        self.assertIn("2026", result["findings"][0]["detected_numbers"])
+        self.assertTrue(result["is_valid"])
+        self.assertEqual(result["total_claims"], 0)
 
     def test_ignore_markdown_heading_numbers(self):
         answer = "## 3. Hiring Demand Analysis"

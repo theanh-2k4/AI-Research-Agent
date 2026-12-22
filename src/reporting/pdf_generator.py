@@ -60,38 +60,17 @@ def _find_font_files():
 
 
 def _register_fonts():
-    """Register fonts for Vietnamese and Markdown formatting."""
-
+    """Register Unicode fonts once; prefer Arial/DejaVu for broad glyph coverage."""
     fonts = _find_font_files()
-
-    pdfmetrics.registerFont(
-        TTFont("ReportFont", str(fonts["regular"]))
-    )
-
-    pdfmetrics.registerFont(
-        TTFont(
-            "ReportFont-Bold",
-            str(fonts["bold"] if fonts["bold"].exists() else fonts["regular"]),
-        )
-    )
-
-    pdfmetrics.registerFont(
-        TTFont(
-            "ReportFont-Italic",
-            str(fonts["italic"] if fonts["italic"].exists() else fonts["regular"]),
-        )
-    )
-
-    pdfmetrics.registerFont(
-        TTFont(
-            "ReportFont-BoldItalic",
-            str(
-                fonts["bold_italic"]
-                if fonts["bold_italic"].exists()
-                else fonts["regular"]
-            ),
-        )
-    )
+    font_files = {
+        "ReportFont": fonts["regular"],
+        "ReportFont-Bold": fonts["bold"] if fonts["bold"].exists() else fonts["regular"],
+        "ReportFont-Italic": fonts["italic"] if fonts["italic"].exists() else fonts["regular"],
+        "ReportFont-BoldItalic": fonts["bold_italic"] if fonts["bold_italic"].exists() else fonts["regular"],
+    }
+    for name, path in font_files.items():
+        if name not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont(name, str(path)))
 
     pdfmetrics.registerFontFamily(
         "ReportFont",
@@ -109,6 +88,9 @@ def _register_fonts():
 def _format_inline(text: str) -> str:
     """Convert basic Markdown inline syntax into ReportLab markup."""
 
+    text = text.replace("\u00a0", " ").replace("\u202f", " ").replace("\u200b", "")
+    text = text.replace("–", "-").replace("—", "-").replace("−", "-").replace("‑", "-")
+    text = text.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
     text = html.escape(text, quote=False)
 
     # Markdown links
@@ -149,41 +131,61 @@ def _format_inline(text: str) -> str:
 # MARKDOWN TABLE HELPERS
 # --------------------------------------------------
 
-def _parse_table_row(line: str) -> list[str]:
-    """Split a Markdown table row into cells."""
+def _parse_table_row(line: str, expected_columns: int | None = None) -> list[str]:
+    """Parse Markdown cells while respecting escaped pipes and inline code.
 
-    line = line.strip().strip("|")
-
-    return [
-        cell.strip()
-        for cell in line.split("|")
-    ]
+    If a generated row contains unescaped pipes in a cell, overflow is merged
+    into the first cell when the expected table width is known. This matches
+    the source-title/category tables emitted by the report generator.
+    """
+    raw = line.strip()
+    if raw.startswith("|"):
+        raw = raw[1:]
+    if raw.endswith("|"):
+        raw = raw[:-1]
+    cells, current = [], []
+    escaped = False
+    in_code = False
+    for char in raw:
+        if escaped:
+            current.append(char)
+            escaped = False
+            continue
+        if char == "\\":
+            escaped = True
+            continue
+        if char == "`":
+            in_code = not in_code
+            current.append(char)
+            continue
+        if char == "|" and not in_code:
+            cells.append("".join(current).strip())
+            current = []
+        else:
+            current.append(char)
+    if escaped:
+        current.append("\\")
+    cells.append("".join(current).strip())
+    if expected_columns and len(cells) > expected_columns:
+        overflow = len(cells) - expected_columns + 1
+        cells = [" | ".join(cells[:overflow])] + cells[overflow:]
+    return cells
 
 
 def _is_table_separator(line: str) -> bool:
-    """Check whether a line is a Markdown table separator."""
-
-    return bool(
-        re.match(
-            r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$",
-            line,
-        )
-    )
+    cells = _parse_table_row(line)
+    return bool(cells) and all(re.fullmatch(r":?-{3,}:?", cell.replace(" ", "")) for cell in cells)
 
 
 def _build_table(lines: list[str], available_width: float):
     """Convert Markdown table lines into a ReportLab Table."""
 
-    rows = [
-        _parse_table_row(line)
-        for line in lines
-        if not _is_table_separator(line)
-    ]
-
-    if not rows:
+    raw_rows = [line for line in lines if not _is_table_separator(line)]
+    if not raw_rows:
         return Spacer(1, 4)
 
-    column_count = max(len(row) for row in rows)
+    column_count = len(_parse_table_row(raw_rows[0]))
+    rows = [_parse_table_row(line, column_count) for line in raw_rows]
 
     data = []
 
@@ -300,6 +302,12 @@ def _build_styles():
         )
     )
 
+    styles.add(ParagraphStyle(
+        name="ReportCode", fontName="ReportFont", fontSize=8,
+        leading=10, leftIndent=8, rightIndent=8,
+        backColor=colors.HexColor("#F3F4F6"), spaceBefore=4, spaceAfter=6,
+    ))
+
     return styles
 
 
@@ -334,7 +342,7 @@ def _markdown_to_story(markdown_content: str, available_width: float):
                 story.append(
                     Preformatted(
                         "\n".join(code_lines),
-                        styles["Code"],
+                        styles["ReportCode"],
                         maxLineLength=90,
                     )
                 )
@@ -510,7 +518,7 @@ def _markdown_to_story(markdown_content: str, available_width: float):
         story.append(
             Preformatted(
                 "\n".join(code_lines),
-                styles["Code"],
+                styles["ReportCode"],
             )
         )
 

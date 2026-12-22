@@ -29,13 +29,12 @@ def normalize_url(url: str) -> str:
     try:
         parsed = urlsplit(url.strip())
 
-        return urlunsplit((
-            parsed.scheme.lower(),
-            parsed.netloc.lower(),
-            parsed.path.rstrip("/"),
-            parsed.query,
-            ""
-        ))
+        hostname = (parsed.hostname or "").lower().removeprefix("www.")
+        port = parsed.port
+        netloc = hostname
+        if port and not ((parsed.scheme.lower() == "http" and port == 80) or (parsed.scheme.lower() == "https" and port == 443)):
+            netloc = f"{hostname}:{port}"
+        return urlunsplit((parsed.scheme.lower(), netloc, parsed.path.rstrip("/"), parsed.query, ""))
 
     except ValueError:
         return url.strip().rstrip("/")
@@ -89,58 +88,19 @@ def finalize_citations(
     answer: str,
     sources: list[dict]
 ) -> tuple[str, list[dict]]:
+    """Normalize citation glyphs while preserving the original source numbering.
+
+    All selected sources remain in the reference list. This prevents prose such
+    as "Source 8" and citations [8] from becoming detached when unused sources
+    are removed and citation indices are renumbered.
     """
-    Normalize citation formatting, remove unused sources,
-    and renumber citations to match the final reference list.
-
-    Invalid citation numbers are preserved so that
-    the citation validator can detect them.
-    """
-
-    # Normalize Unicode citation brackets.
-    answer = UNICODE_CITATION_PATTERN.sub(
-        r"[\1]",
-        answer
-    )
-
-    # Collect valid source indices actually cited.
-    cited_indices = {
-        int(match)
-        for match in CITATION_PATTERN.findall(answer)
-        if 1 <= int(match) <= len(sources)
-    }
-
-    ordered_indices = sorted(cited_indices)
-
-    # Map original source indices to sequential indices.
-    index_mapping = {
-        old_index: new_index
-        for new_index, old_index in enumerate(
-            ordered_indices,
-            start=1
-        )
-    }
-
-    def replace_citation(match: re.Match) -> str:
-        old_index = int(match.group(1))
-
-        if old_index not in index_mapping:
-            return match.group(0)
-
-        return f"[{index_mapping[old_index]}]"
-
-    answer = CITATION_PATTERN.sub(
-        replace_citation,
-        answer
-    )
-
-    # Keep only sources referenced in the final answer.
-    cited_sources = [
-        sources[index - 1].copy()
-        for index in ordered_indices
-    ]
-
-    return answer, cited_sources
+    answer = UNICODE_CITATION_PATTERN.sub(r"[\1]", answer or "")
+    normalized_sources = []
+    for index, source in enumerate(sources, start=1):
+        item = dict(source)
+        item["index"] = index
+        normalized_sources.append(item)
+    return answer, normalized_sources
 
 
 def synthesis_node(state: dict) -> dict:
@@ -299,6 +259,8 @@ EVIDENCE AND CITATION RULES:
   [1], [2], [3].
 - Use only the original source numbers provided.
 - Do not renumber citations yourself.
+- Do not refer to sources as prose labels such as "Source 8" in findings or comparisons.
+  Use citation markers such as [8] instead, so references remain unambiguous.
 - Every important factual claim must have an appropriate citation.
 - Every quantitative claim, salary figure, percentage,
   and date-based finding must have a citation

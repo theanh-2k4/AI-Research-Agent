@@ -29,7 +29,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="AI Research & Report Agent",
-    page_icon="🌿",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -198,6 +197,7 @@ def initialize_session_state():
         "markdown_path": None,
         "pdf_path": None,
         "pdf_error": None,
+        "pdf_ready": False,
         "research_query": "",
         "generated_at": None,
     }
@@ -215,6 +215,7 @@ def clear_previous_results():
     st.session_state.markdown_path = None
     st.session_state.pdf_path = None
     st.session_state.pdf_error = None
+    st.session_state.pdf_ready = False
     st.session_state.research_query = ""
     st.session_state.generated_at = None
 
@@ -223,14 +224,13 @@ def clear_previous_results():
 # RESEARCH PIPELINE
 # ============================================================
 
-def execute_research(query: str):
+def execute_research(query: str, status_container):
     """
-    Run the existing research pipeline and generate reports.
-
-    The original LangGraph workflow and CLI remain unchanged.
+    Run the research pipeline and report only observable stage boundaries.
+    The current run_agent() call does not expose internal LangGraph node events.
     """
 
-    # Validate required API configuration.
+    status_container.write("Validating API configuration...")
     validate_config()
 
     if not os.getenv("TAVILY_API_KEY"):
@@ -238,7 +238,10 @@ def execute_research(query: str):
             "TAVILY_API_KEY is missing. Check your .env file."
         )
 
-    # Run LangGraph agent.
+    status_container.write(
+        "Running the LangGraph research workflow. "
+        "Planning, web search, and synthesis run inside this operation."
+    )
     result = run_agent(query)
 
     answer = result.get("answer", "")
@@ -250,7 +253,7 @@ def execute_research(query: str):
             "The research agent returned an empty answer."
         )
 
-    # Run validation.
+    status_container.write("Validating citations and quantitative claims...")
     citation_report = validate_citations(
         answer,
         sources,
@@ -273,7 +276,7 @@ def execute_research(query: str):
         f"research_report_{timestamp}.pdf"
     )
 
-    # Generate Markdown.
+    status_container.write("Generating the Markdown report...")
     markdown_content = generate_markdown_report(
         query=query,
         research_tasks=research_tasks,
@@ -288,18 +291,9 @@ def execute_research(query: str):
         filename=markdown_filename,
     )
 
-    # PDF export is independent of Markdown generation.
+    # PDF generation is deferred until the user requests PDF export.
     pdf_path = None
     pdf_error = None
-
-    try:
-        pdf_path = generate_pdf_report(
-            markdown_content=markdown_content,
-            filename=pdf_filename,
-        )
-
-    except Exception as error:
-        pdf_error = str(error)
 
     return {
         "result": result,
@@ -353,7 +347,7 @@ def render_research_input():
         )
 
         submitted = st.form_submit_button(
-            "🌿 Start Research",
+            "Start Research",
             use_container_width=True,
         )
 
@@ -373,16 +367,8 @@ def render_research_input():
                 "Research agent is working...",
                 expanded=True,
             ) as status:
-
-                st.write("1. Validating API configuration")
-                st.write("2. Creating research plan")
-                st.write("3. Searching and collecting sources")
-                st.write("4. Generating research report")
-                st.write("5. Validating citations and claims")
-                st.write("6. Exporting Markdown and PDF")
-
-                output = execute_research(query)
-
+                output = execute_research(query, status)
+                status.write("Research and Markdown report generation completed.")
                 status.update(
                     label="Research completed.",
                     state="complete",
@@ -408,12 +394,14 @@ def render_research_input():
             st.session_state.pdf_error = output[
                 "pdf_error"
             ]
+            st.session_state.pdf_ready = False
             st.session_state.research_query = output["query"]
             st.session_state.generated_at = output[
                 "generated_at"
             ]
 
             st.success("Research report generated successfully.")
+            st.rerun()
 
         except Exception as error:
             st.error(
@@ -735,11 +723,12 @@ def render_report_export():
         if markdown_path and Path(markdown_path).exists():
             with open(markdown_path, "rb") as file:
                 st.download_button(
-                    label="⬇ Download Markdown",
+                    label="Download Markdown",
                     data=file.read(),
                     file_name=Path(markdown_path).name,
                     mime="text/markdown",
                     use_container_width=True,
+                    on_click="ignore",
                 )
         else:
             st.warning("Markdown report is unavailable.")
@@ -747,17 +736,43 @@ def render_report_export():
     with col2:
         pdf_path = st.session_state.pdf_path
 
-        if pdf_path and Path(pdf_path).exists():
+        if not st.session_state.get("pdf_ready", False):
+            if st.button(
+                "Prepare PDF",
+                use_container_width=True,
+                key="prepare_pdf_button",
+            ):
+                try:
+                    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                    pdf_path = generate_pdf_report(
+                        markdown_content=markdown_content,
+                        filename=f"research_report_{timestamp}.pdf",
+                    )
+                    st.session_state.pdf_path = pdf_path
+                    st.session_state.pdf_error = None
+                    st.session_state.pdf_ready = True
+                    st.rerun()
+                except Exception as error:
+                    st.session_state.pdf_error = str(error)
+                    st.session_state.pdf_ready = False
+
+        pdf_path = st.session_state.pdf_path
+        if (
+            st.session_state.get("pdf_ready", False)
+            and pdf_path
+            and Path(pdf_path).exists()
+        ):
             with open(pdf_path, "rb") as file:
                 st.download_button(
-                    label="⬇ Download PDF",
+                    label="Download PDF",
                     data=file.read(),
                     file_name=Path(pdf_path).name,
                     mime="application/pdf",
                     use_container_width=True,
+                    on_click="ignore",
                 )
-        else:
-            st.warning("PDF report is unavailable.")
+        elif not st.session_state.get("pdf_ready", False):
+            st.caption("Prepare the PDF when you are ready to download it.")
 
     if st.session_state.pdf_error:
         st.warning(
@@ -765,11 +780,8 @@ def render_report_export():
             f"{st.session_state.pdf_error}"
         )
 
-    with st.expander("Preview Markdown Report"):
-        st.code(
-            markdown_content,
-            language="markdown",
-        )
+    with st.expander("Preview Markdown Report", expanded=True):
+        st.markdown(markdown_content)
 
 
 # ============================================================
@@ -782,7 +794,7 @@ def render_sidebar():
             """
             <div style="padding: 10px 0 20px 0;">
                 <div style="font-size: 1.5rem; font-weight: 750; color: #75D69A;">
-                    🌿 Research Agent
+                    Research Agent
                 </div>
                 <div style="color: #9BAFA1; font-size: 0.8rem;">
                     AI Research Workspace

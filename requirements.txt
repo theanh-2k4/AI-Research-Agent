@@ -1,0 +1,21 @@
+
+# LLM client and API communication
+openai==3.73.0
+
+# Agent workflow orchestration
+langgraph==1.3.4
+
+# Web search integration
+tavily-python==0.8.5
+
+# Data validation and structured schemas
+pydantic==2.14.4
+
+# Environment variable management
+python-dotenv==1.2.4
+
+# Web application
+streamlit==1.68.0
+
+# PDF report generation
+reportlab==5.1.3

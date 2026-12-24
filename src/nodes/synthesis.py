@@ -5,7 +5,11 @@ from urllib.parse import urlsplit, urlunsplit
 from src.agents.llm_client import generate_response
 
 
+# Backward-compatible default for direct prepare_sources() calls.
+# synthesis_node() uses calculate_source_limit() instead.
 MAX_SOURCES = 8
+MIN_ADAPTIVE_SOURCES = 6
+MAX_ADAPTIVE_SOURCES = 12
 MAX_CONTENT_LENGTH = 700
 
 # Reserve enough tokens for the input prompt and collected sources.
@@ -40,7 +44,49 @@ def normalize_url(url: str) -> str:
         return url.strip().rstrip("/")
 
 
-def prepare_sources(results: list[dict]) -> list[dict]:
+def calculate_source_limit(
+    query: str,
+    research_tasks: list[str]
+) -> int:
+    """
+    Choose a conservative source limit from research scope.
+
+    The limit grows with the number of distinct research tasks.
+    Broad/comparative questions receive a small additional allowance.
+    A hard cap keeps the synthesis prompt bounded.
+    """
+
+    task_count = len([
+        task for task in research_tasks
+        if isinstance(task, str) and task.strip()
+    ])
+
+    # Approximately two sources per research task, with a useful floor.
+    source_limit = max(
+        MIN_ADAPTIVE_SOURCES,
+        task_count * 2
+    )
+
+    normalized_query = (query or "").lower()
+    broad_scope_terms = (
+        "compare", "comparison", "comprehensive", "across",
+        "different", "versus", "vs.", "trend", "market",
+        "industry", "global", "international"
+    )
+
+    if any(term in normalized_query for term in broad_scope_terms):
+        source_limit += 2
+
+    if len(normalized_query) > 250:
+        source_limit += 1
+
+    return min(source_limit, MAX_ADAPTIVE_SOURCES)
+
+
+def prepare_sources(
+    results: list[dict],
+    max_sources: int = MAX_SOURCES
+) -> list[dict]:
     """
     Remove duplicate URLs and limit the number
     and content length of research sources.
@@ -48,10 +94,15 @@ def prepare_sources(results: list[dict]) -> list[dict]:
     Source indices are reassigned sequentially.
     """
 
+    if not isinstance(max_sources, int) or max_sources < 1:
+        raise ValueError("max_sources must be a positive integer.")
+
     selected_sources = []
     seen_urls = set()
 
     for item in results:
+        if not isinstance(item, dict):
+            continue
 
         url = item.get("url", "").strip()
 
@@ -78,7 +129,7 @@ def prepare_sources(results: list[dict]) -> list[dict]:
             "content": content
         })
 
-        if len(selected_sources) >= MAX_SOURCES:
+        if len(selected_sources) >= max_sources:
             break
 
     return selected_sources
@@ -112,11 +163,23 @@ def synthesis_node(state: dict) -> dict:
     print("\n[Synthesis] Preparing research sources...")
 
     results = state.get("research_results", [])
+    research_tasks = state.get("research_tasks", [])
 
-    sources = prepare_sources(results)
+    source_limit = calculate_source_limit(
+        state.get("query", ""),
+        research_tasks
+    )
+
+    sources = prepare_sources(
+        results,
+        max_sources=source_limit
+    )
 
     print(f"[Synthesis] Total collected sources: {len(results)}")
-    print(f"[Synthesis] Unique sources selected: {len(sources)}")
+    print(
+        f"[Synthesis] Unique sources selected: {len(sources)} "
+        f"(adaptive limit: {source_limit})"
+    )
 
     if not sources:
         return {

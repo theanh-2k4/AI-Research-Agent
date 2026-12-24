@@ -124,6 +124,7 @@ AI-Research-Agent/
 ├── .gitignore
 ├── app.py
 ├── main.py
+├── requirements.txt
 └── README.md
 ```
 
@@ -179,7 +180,7 @@ source .venv/bin/activate
 ### 3. Install Dependencies
 
 ```bash
-pip install langgraph openai tavily-python pydantic python-dotenv streamlit reportlab
+python -m pip install -r requirements.txt
 ```
 
 ### 4. Configure Environment Variables
@@ -295,10 +296,10 @@ The project is developed incrementally through the following stages.
 | 6.2 | Source Classification | Completed |
 | 6.3 | Quantitative Claim Detection | Completed |
 | 6.4 | Integration Testing | Completed |
-| 7 | PDF Report Export | Implemented |
-| 8 | Streamlit Web Interface | Implemented; testing and refinement ongoing |
-| 9 | Project documentation, dependency management, and final cleanup | Pending |
-| 10 | Research quality and token optimization | In progress |
+| 7 | PDF Report Export | Completed |
+| 8 | Streamlit Web Interface | Completed |
+| 9 | Project documentation, dependency management, and final cleanup | In Progress |
+| 10 | Research quality and token optimization | In Progress |
 
 ### Future Improvements
 
@@ -354,9 +355,7 @@ The current implementation has several limitations:
 - Citation validation primarily checks structural consistency; it does not guarantee that a source semantically supports every cited claim.
 - Quantitative claim detection is heuristic-based and does not independently establish whether a numerical value is factually correct.
 - Research quality depends on the relevance, reliability, and availability of external search results.
-- The Streamlit interface still requires further testing and refinement.
 
 ## License
 
 This project is developed for educational and portfolio purposes.
-
